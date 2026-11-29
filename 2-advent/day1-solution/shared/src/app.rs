@@ -46,6 +46,7 @@ pub struct ViewModel {
 #[derive(Default)]
 pub struct Day1;
 
+/// Returns the floor to which the directions take Santa.
 fn solve(directions: &[Direction]) -> i32 {
     let mut floor = 0;
     for direction in directions {
