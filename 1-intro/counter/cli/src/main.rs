@@ -1,8 +1,8 @@
 use std::io::{self, Write};
 
-use shared::{Effect, Event};
+use counter_shared::{Effect, Event};
 
-type Core = shared::Core<shared::App>;
+type Core = counter_shared::Core<counter_shared::App>;
 
 fn dispatch(core: &Core, event: Event) {
     for effect in core.process_event(event) {

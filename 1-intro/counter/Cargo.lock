@@ -152,13 +152,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
-name = "cli"
-version = "0.1.0"
-dependencies = [
- "shared",
-]
-
-[[package]]
 name = "codee"
 version = "0.3.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -272,6 +265,32 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "589c70f0faf8aa9d17787557d5eae854d7755cac50f5c3d12c81d3d57661cebb"
 dependencies = [
  "convert_case 0.11.0",
+]
+
+[[package]]
+name = "counter-cli"
+version = "0.1.0"
+dependencies = [
+ "counter-shared",
+]
+
+[[package]]
+name = "counter-shared"
+version = "0.1.0"
+dependencies = [
+ "crux_core",
+]
+
+[[package]]
+name = "counter-web"
+version = "0.1.0"
+dependencies = [
+ "console_error_panic_hook",
+ "console_log",
+ "counter-shared",
+ "leptos",
+ "log",
+ "web-sys",
 ]
 
 [[package]]
@@ -1561,13 +1580,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "shared"
-version = "0.1.0"
-dependencies = [
- "crux_core",
-]
-
-[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1979,18 +1991,6 @@ dependencies = [
  "quote",
  "sha2",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "web"
-version = "0.1.0"
-dependencies = [
- "console_error_panic_hook",
- "console_log",
- "leptos",
- "log",
- "shared",
- "web-sys",
 ]
 
 [[package]]
