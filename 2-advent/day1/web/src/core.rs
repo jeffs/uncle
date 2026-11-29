@@ -4,8 +4,6 @@ use leptos::prelude::*;
 
 use shared::{Day1, Effect, Event, ViewModel};
 
-pub use shared::SPEED_MAX;
-
 #[derive(Clone)]
 pub struct Context {
     /// `Rc` to allow sharing by callbacks, particularly animation frames.
@@ -21,33 +19,23 @@ impl Context {
         Self { core, view }
     }
 
-    fn process_effect(&self, effect: Effect) {
-        log::debug!("{effect:?}");
+    fn process_effect(&self, effect: &Effect) {
+        log::debug!("Effect::{effect:?}");
         match effect {
             Effect::Render(_) => {
                 self.view.update(|view| *view = self.core.view());
-            }
-            Effect::RenderFrame(mut request) => {
-                let ctx = self.clone();
-                request_animation_frame(move || {
-                    let effects = ctx
-                        .core
-                        .resolve(&mut request, ())
-                        .expect("resolving animation frame");
-                    ctx.process_effects(effects);
-                });
             }
         }
     }
 
     fn process_effects(&self, effects: impl IntoIterator<Item = Effect>) {
         for effect in effects {
-            self.process_effect(effect);
+            self.process_effect(&effect);
         }
     }
 
     pub fn update(&self, event: Event) {
-        log::debug!("{event:?}");
+        log::debug!("Event::{event:?}");
         self.process_effects(self.core.process_event(event));
     }
 

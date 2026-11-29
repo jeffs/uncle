@@ -4,15 +4,11 @@ use shared::{Effect, Event};
 
 type Core = shared::Core<shared::App>;
 
-fn process_effect(core: &Core, effect: &Effect) {
-    match effect {
-        Effect::Render(_) => println!("{}", core.view().output),
-    }
-}
-
 fn dispatch(core: &Core, event: Event) {
     for effect in core.process_event(event) {
-        process_effect(core, &effect);
+        match effect {
+            Effect::Render(_) => println!("{}", core.view().output),
+        }
     }
 }
 
