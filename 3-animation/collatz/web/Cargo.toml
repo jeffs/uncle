@@ -11,7 +11,7 @@ console_log.workspace = true
 leptos = { version = "0.8.20", features = ["csr"] }
 log.workspace = true
 shared = { path = "../shared" }
-web-sys = { workspace = true, features = ["Location", "UrlSearchParams", "Window"] }
+web-sys = { workspace = true, features = ["CanvasRenderingContext2d", "HtmlCanvasElement", "Location", "UrlSearchParams", "Window"] }
 
 [lints]
 workspace = true

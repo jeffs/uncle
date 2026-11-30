@@ -1,8 +1,9 @@
 mod core;
+mod plot;
 
 use leptos::{
     ev,
-    html::{self, h1, h2, input, section, span},
+    html::{self, canvas, h1, h2, input, section, span},
     prelude::*,
 };
 
@@ -50,6 +51,18 @@ fn speed_slider(ctx: Context, speed: Memo<usize>) -> impl IntoView {
         })
 }
 
+/// Returns a canvas that plots the path whenever it changes.
+fn path_canvas(path: Memo<Vec<u64>>) -> impl IntoView {
+    let node = NodeRef::new();
+    Effect::new(move || {
+        let path = path.get();
+        if let Some(element) = node.get() {
+            plot::draw(&element, &path);
+        }
+    });
+    canvas().node_ref(node)
+}
+
 fn row(label: &'static str, child: impl IntoView) -> impl IntoView {
     html::label()
         .class("row")
@@ -62,8 +75,7 @@ pub fn root() -> impl IntoView {
     let view = ctx.view();
     let start = Memo::new(move |_| view.get().path.first().copied());
     let speed = Memo::new(move |_| view.get().speed);
-
-    // TODO: Canvas.
+    let path = Memo::new(move |_| view.get().path);
 
     let main = html::main()
         .child(
@@ -76,7 +88,7 @@ pub fn root() -> impl IntoView {
             section()
                 .class("output")
                 .child(h2().child("Output"))
-                // .child(row("Progress", progress_bar))
+                .child(path_canvas(path))
                 .child(row("Last", move || view.get().path.last().copied())),
         );
 
