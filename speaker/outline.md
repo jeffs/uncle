@@ -48,6 +48,7 @@ Challenge:
 - web, shared, your code here
 - Your code here; go ahead!
   + This is mainly to get you comfortable working in such an app
+- Extra credit: Do part 2!
 
 Aside:
 
@@ -74,11 +75,18 @@ Collatz:
 - Demo 670617279
 - Show **controlled input**
 
-Challenge:
+Challenges:
 
-- `cd ../3-animation/day1-skeleton/`
+- ```sh
+  cd ../3-animation/day1-skeleton/
+  ```
 - Control the input -- Just like Collatz
 - Add a progress bar -- Not possible in Collatz!
+- Fix the O(N²) `.max()`-per-frame 
+- Add a CLI
+- Use the Crux [`Time` capability][time] to normalize the animation to steps per millisecond, rather than steps per frame.
+
+[time]: https://github.com/redbadger/crux/blob/master/crux_time/README.md
 
 Aside:
 
@@ -91,8 +99,8 @@ Aside:
   + `requestion_animation_frame`, `resolve`
 - `fn collatz` is very similar to our earlier `fn solve`, but it's a single step
   + The loop, in `advance`, is fancy to accomodate dynamic speed
-
-```sh
-cd ../3-animation/collatz/cli
-cargo run 670617279 | bat -pl haskell 
-```
+- CLI
+  ```sh
+  cd ../3-animation/collatz/cli
+  cargo run 670617279 | bat -pl C
+  ```
