@@ -31,5 +31,5 @@ fn init_console_log(level: log::Level) {
 fn main() {
     console_error_panic_hook::set_once();
     init_console_log(log_level().expect("bad log level"));
-    leptos::mount::mount_to_body(web::root);
+    leptos::mount::mount_to_body(collatz_web::root);
 }
