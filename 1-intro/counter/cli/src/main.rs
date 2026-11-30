@@ -1,4 +1,4 @@
-use std::io::{self, Write};
+use std::io::{self, IsTerminal, Write};
 
 use counter_shared::{Core, Effect, Event, ViewModel};
 
@@ -15,9 +15,23 @@ fn dispatch(core: &Core, event: Event) {
 }
 
 fn prompt() {
-    print!("event> ");
+    if !io::stdin().is_terminal() {
+        return;
+    }
+    print!("\nevent> ");
     if io::stdout().flush().is_err() {
         std::process::exit(1);
+    }
+}
+
+fn process_line(core: &Core, line: &str) {
+    for c in line.chars() {
+        match c {
+            '+' => dispatch(core, Event::Increment),
+            '-' => dispatch(core, Event::Decrement),
+            '0' => dispatch(core, Event::Reset),
+            _ => eprintln!("bad event; expected +, -, or 0"),
+        }
     }
 }
 
@@ -26,12 +40,7 @@ fn main() {
     render(&core.view());
     prompt();
     for line in io::stdin().lines().map_while(Result::ok) {
-        match line.to_lowercase().as_str() {
-            "+" | "increment" => dispatch(&core, Event::Increment),
-            "-" | "decrement" => dispatch(&core, Event::Decrement),
-            "0" | "reset" => dispatch(&core, Event::Reset),
-            _ => eprintln!("bad event; expected +, -, or 0"),
-        }
+        process_line(&core, &line);
         prompt();
     }
 }
