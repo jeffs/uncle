@@ -6,7 +6,7 @@ use leptos::{
     prelude::*,
 };
 
-use day1_solution_shared::Event;
+use shared::Event;
 
 use crate::core::Context;
 

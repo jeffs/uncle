@@ -1,5 +1,5 @@
 use crux_core::{
-    App, Command,
+    Command,
     macros::effect,
     render::{RenderOperation, render},
 };
@@ -44,7 +44,7 @@ pub struct ViewModel {
 }
 
 #[derive(Default)]
-pub struct Day1;
+pub struct App;
 
 /// Returns the floor to which the directions take Santa.
 fn solve(_directions: &[Direction]) -> i32 {
@@ -64,7 +64,7 @@ fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
     render()
 }
 
-impl App for Day1 {
+impl crux_core::App for App {
     type Event = Event;
     type Model = Model;
     type ViewModel = ViewModel;
@@ -85,6 +85,8 @@ impl App for Day1 {
 mod tests {
     use super::*;
 
+    use crux_core::App as _;
+
     /// Resolves animation frames. Render is a no-op.
     fn process_effects(effects: impl Iterator<Item = Effect>) {
         for effect in effects {
@@ -96,10 +98,10 @@ mod tests {
 
     /// Processes the event and resolves requests until no commands remain.
     fn run(event: Event, model: &mut Model) {
-        let mut commands = vec![Day1.update(event, model)];
+        let mut commands = vec![App.update(event, model)];
         while let Some(mut command) = commands.pop() {
             process_effects(command.effects());
-            commands.extend(command.events().map(|event| Day1.update(event, model)));
+            commands.extend(command.events().map(|event| App.update(event, model)));
         }
     }
 
@@ -115,7 +117,7 @@ mod tests {
             for input in inputs {
                 let mut model = Model::default();
                 run(Event::Input(input.to_string()), &mut model);
-                assert_eq!(Day1.view(&model).floor, want, "{input}");
+                assert_eq!(App.view(&model).floor, want, "{input}");
             }
         }
     }

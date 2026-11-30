@@ -1,8 +1,6 @@
 use std::io::{self, IsTerminal, Write};
 
-use shared::{self, Effect, Event, ViewModel};
-
-type Core = shared::Core<shared::Day1>;
+use shared::{Core, Effect, Event, ViewModel};
 
 fn render(ViewModel { floor }: &ViewModel) {
     println!("Floor: {floor}");

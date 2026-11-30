@@ -10,7 +10,7 @@ console_error_panic_hook = "0.1.7"
 console_log = "1.1.0"
 leptos = { version = "0.8.20", features = ["csr"] }
 log.workspace = true
-day1-skeleton-shared = { path = "../shared" }
+shared = { package = "day1-skeleton-shared", path = "../shared" }
 web-sys = { version = "0.3.107", features = ["Location", "UrlSearchParams", "Window"] }
 
 [lints]
