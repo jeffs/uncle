@@ -1,23 +1,23 @@
 use std::io::{self, Write};
 
-use shared::{Effect, Event};
+use counter_shared::{Effect, Event, ViewModel};
 
-type Core = shared::Core<shared::App>;
+type Core = counter_shared::Core<counter_shared::App>;
 
-fn process_effect(core: &Core, effect: &Effect) {
-    match effect {
-        Effect::Render(_) => println!("{}", core.view().output),
-    }
+fn render(view: &ViewModel) {
+    println!("{}", view.output);
 }
 
 fn dispatch(core: &Core, event: Event) {
     for effect in core.process_event(event) {
-        process_effect(core, &effect);
+        match effect {
+            Effect::Render(_) => render(&core.view()),
+        }
     }
 }
 
 fn prompt() {
-    print!("counter> ");
+    print!("event> ");
     if io::stdout().flush().is_err() {
         std::process::exit(1);
     }
@@ -25,6 +25,7 @@ fn prompt() {
 
 fn main() {
     let core = Core::new();
+    render(&core.view());
     prompt();
     for line in io::stdin().lines().map_while(Result::ok) {
         match line.to_lowercase().as_str() {

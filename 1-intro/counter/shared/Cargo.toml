@@ -1,5 +1,5 @@
 [package]
-name = "shared"
+name = "counter-shared"
 version = "0.1.0"
 edition.workspace = true
 description = "Portable application core"

@@ -1,5 +1,5 @@
 fn main() {
     console_error_panic_hook::set_once();
     console_log::init_with_level(log::Level::Debug).expect("initializing console_log");
-    leptos::mount::mount_to_body(web::root);
+    leptos::mount::mount_to_body(counter_web::root);
 }
