@@ -17,11 +17,11 @@ You: **Rustaceans** (or aspiring Rustaceans) who want to build portable, fast, i
 
 The workshop: **Here and now.**
 
-The application framework: **Any time, any place.** (Or at least, all major platforms, now and in the foreseeable future.)
+The application framework: **Any time, any place.** Or at least, all major platforms, now and in the foreseeable future.
 
-The UI framework: **The Web**, or apps based on Tauri, Electron, etc.,
+The UI framework: **The Web**, and containers like Tauri and Electron.
 
-The semantic lessons: **Where/whenever** human/computer interaction must be backed by cold hard logic.
+The semantic lessons: **Where and whenever** human/computer interaction must be backed by cold hard logic.
 
 ## HOW
 
