@@ -2,11 +2,11 @@
 
 These are notes for the speak. Pay no attention to the man behind the curtain! Move along, nothing to see here.
 
-## README
+## 1. Intro
 
 `../1-intro/README.md`
 
-## Crux Counter
+Crux Counter:
 
 ```sh
 cd ~/git/crux/examples/counter/apple
@@ -16,7 +16,7 @@ cd ~/git/crux/examples/counter/web-leptos
 just run
 ```
 
-## Simplified Counter
+Simplified Counter:
 
 ```sh
 cd ~/git/uncle/1-intro/counter
@@ -29,12 +29,15 @@ cd ~/git/uncle/1-intro/counter
   + `process_event --> update --> process_effects`
 - `../1-intro/counter/web/src/lib.rs`
   + Callbacks, ownership, signals
-  + Builder API; make some changes
-  + Functions merely *construct* components; rendering is reactive
+- Functions merely *construct* components; rendering is reactive
   + `IntoView`; isn't RPIT great?
+- Builder API.
+  + No need for special `for`; isn't that glorious?
+  + Fancy lists do need [keys](https://docs.rs/leptos/latest/leptos/control_flow/fn.For.html).
+  + Make some changes.
 - Counter CLI
 
-## Advent 2015, Day 1
+## 2. Advent 2015, Day 1
 
 Challenge:
 
@@ -62,3 +65,26 @@ Solution:
   ```
 - The app keeps working offline
 - Did anybody use a fold, or alternative solution?
+
+## 3. Animation
+
+Collatz:
+
+- Explain conjecture
+- Demo 670617279
+- `row` is effectively a component that takes a child.
+  + Tuples of views are views, even nested!
+  + "Properties" are parameters. The builder API remains glorious.
+- Animation is a whole thing, but the idea is to add an Effect for rAF
+  + `RenderFrameOperation`, `OperationKind::Request`
+  + `Command::then_send`
+  + `requestion_animation_frame`, `resolve`
+- `fn collatz` is very similar to our earlier `fn solve`, but it's a single step
+  + The loop, in `advance`, is fancy to accomodate dynamic speed
+
+Aside:
+- ```sh
+  cd ../3-animation/collatz
+  cargo run 670617279 | bat -pl haskell 
+  ```
+
