@@ -57,7 +57,7 @@ fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
         .map(Direction::from_char)
         .collect::<Option<Vec<_>>>();
     let Some(directions) = directions else {
-        log::warn!("input should contain only parentheses");
+        log::error!("input should contain only parentheses");
         return Command::done();
     };
     model.floor = solve(&directions);
