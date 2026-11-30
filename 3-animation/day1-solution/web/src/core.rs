@@ -2,21 +2,21 @@ use std::rc::Rc;
 
 use leptos::prelude::*;
 
-use shared::{App, Effect, Event, ViewModel};
+use shared::{Core, Effect, Event, ViewModel};
 
 pub use shared::SPEED_MAX;
 
 #[derive(Clone)]
 pub struct Context {
     /// `Rc` to allow sharing by callbacks, particularly animation frames.
-    core: Rc<shared::Core<App>>,
+    core: Rc<Core>,
     /// Written on render, read via [`Self::view()`].
     view: RwSignal<ViewModel>,
 }
 
 impl Context {
     pub fn new() -> Self {
-        let core = Rc::new(shared::Core::new());
+        let core = Rc::new(Core::new());
         let view = RwSignal::new(core.view());
         Self { core, view }
     }

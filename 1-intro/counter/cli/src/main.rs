@@ -1,8 +1,6 @@
 use std::io::{self, Write};
 
-use counter_shared::{Effect, Event, ViewModel};
-
-type Core = counter_shared::Core<counter_shared::App>;
+use counter_shared::{Core, Effect, Event, ViewModel};
 
 fn render(view: &ViewModel) {
     println!("{}", view.output);

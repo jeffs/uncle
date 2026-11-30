@@ -2,19 +2,19 @@ use std::rc::Rc;
 
 use leptos::prelude::*;
 
-use counter_shared::{App as Day1, Effect, ViewModel};
+use counter_shared::{Core, Effect, ViewModel};
 
 pub use counter_shared::Event;
 
 #[derive(Clone)]
 pub struct Context {
-    core: Rc<counter_shared::Core<Day1>>,
+    core: Rc<Core>,
     view: RwSignal<ViewModel>,
 }
 
 impl Context {
     pub fn new() -> Self {
-        let core = Rc::new(counter_shared::Core::new());
+        let core = Rc::new(Core::new());
         let view = RwSignal::new(core.view());
         Self { core, view }
     }
