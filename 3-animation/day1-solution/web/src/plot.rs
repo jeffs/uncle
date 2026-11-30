@@ -51,7 +51,7 @@ fn context_2d(canvas: &HtmlCanvasElement) -> Option<CanvasRenderingContext2d> {
     canvas.get_context("2d").ok()??.dyn_into().ok()
 }
 
-/// Draws a horizontal line at the ground floor, above which lies the basement.
+/// Draws a horizontal line at the ground floor, below which lies the basement.
 fn draw_ground(ctx: &CanvasRenderingContext2d, scale: &Scale, width: f64) {
     let y = scale.y(0);
     ctx.begin_path();

@@ -29,12 +29,9 @@ impl Context {
             }
             Effect::RenderFrame(mut request) => {
                 let ctx = self.clone();
-                request_animation_frame(move || {
-                    let effects = ctx
-                        .core
-                        .resolve(&mut request, ())
-                        .expect("resolving animation frame");
-                    ctx.process_effects(effects);
+                request_animation_frame(move || match ctx.core.resolve(&mut request, ()) {
+                    Ok(effects) => ctx.process_effects(effects),
+                    Err(error) => log::error!("resolving animation frame: {error}"),
                 });
             }
         }

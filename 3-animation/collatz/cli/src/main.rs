@@ -13,7 +13,7 @@ fn render(view: &ViewModel) {
         .try_into()
         .inspect_err(|e| eprintln!("error: computing indent: {e}"))
         .unwrap_or_default();
-    println!("{last:12} {:*>indent$}", '*');
+    println!("{last:12} |{:*>indent$}", '*');
 }
 
 fn process_effect(core: &Core, effect: Effect) {

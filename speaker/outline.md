@@ -72,6 +72,16 @@ Collatz:
 
 - Explain conjecture
 - Demo 670617279
+- Show **controlled input**
+
+Challenge:
+
+- `cd ../3-animation/day1-skeleton/`
+- Control the input -- Just like Collatz
+- Add a progress bar -- Not possible in Collatz!
+
+Aside:
+
 - `row` is effectively a component that takes a child.
   + Tuples of views are views, even nested!
   + "Properties" are parameters. The builder API remains glorious.
@@ -82,9 +92,7 @@ Collatz:
 - `fn collatz` is very similar to our earlier `fn solve`, but it's a single step
   + The loop, in `advance`, is fancy to accomodate dynamic speed
 
-Aside:
-- ```sh
-  cd ../3-animation/collatz
-  cargo run 670617279 | bat -pl haskell 
-  ```
-
+```sh
+cd ../3-animation/collatz/cli
+cargo run 670617279 | bat -pl haskell 
+```

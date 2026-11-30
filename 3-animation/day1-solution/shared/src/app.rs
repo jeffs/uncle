@@ -192,11 +192,7 @@ fn animate(model: &Model) -> Command<Effect, Event> {
 }
 
 fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
-    let directions = input
-        .chars()
-        .map(Direction::from_char)
-        .collect::<Option<Vec<_>>>();
-    let Some(directions) = directions else {
+    let Some(directions) = input.chars().map(Direction::from_char).collect() else {
         log::trace!("input should contain only parentheses");
         return Command::done();
     };
