@@ -1,5 +1,5 @@
 use crux_core::{
-    Command,
+    App as CruxApp, Command,
     macros::effect,
     render::{RenderOperation, render},
 };
@@ -11,7 +11,7 @@ pub enum Event {
     Reset,
 }
 
-#[effect]
+#[cfg_attr(debug_assertions, effect)]
 #[derive(Debug)]
 pub enum Effect {
     Render(RenderOperation),
@@ -30,7 +30,7 @@ pub struct ViewModel {
 #[derive(Default)]
 pub struct App;
 
-impl crux_core::App for App {
+impl CruxApp for App {
     type Event = Event;
     type Model = Model;
     type ViewModel = ViewModel;
@@ -55,8 +55,6 @@ impl crux_core::App for App {
 #[cfg(test)]
 mod test {
     use super::*;
-
-    use crux_core::App as _;
 
     #[track_caller]
     fn view_count(events: impl IntoIterator<Item = Event>) -> String {

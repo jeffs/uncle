@@ -1,5 +1,5 @@
 use crux_core::{
-    Command,
+    App as CruxApp, Command,
     macros::effect,
     render::{RenderOperation, render},
 };
@@ -64,7 +64,7 @@ fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
     render()
 }
 
-impl crux_core::App for App {
+impl CruxApp for App {
     type Event = Event;
     type Model = Model;
     type ViewModel = ViewModel;
@@ -84,8 +84,6 @@ impl crux_core::App for App {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    use crux_core::App as _;
 
     /// Resolves animation frames. Render is a no-op.
     fn process_effects(effects: impl Iterator<Item = Effect>) {
