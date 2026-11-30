@@ -2,19 +2,14 @@
 
     git clone https://github.com/jeffs/uncle
 
-2. Install or update [Rust](https://rustup.rs/); e.g.:
+2. Install [Rust](https://rustup.rs/) through rustup, if you don't have it already.
+   The first `cargo` command you run in this repo installs Rust 1.100.1 and its WebAssembly target automatically.
 
-    rustup update
+3. Install [Trunk](https://trunk-rs.github.io/trunk/), the WASM bundler; e.g.:
 
-3. Install the WebAssembly compiler back end:
+    cargo install trunk
 
-    rustup target add wasm32-unknown-unknown
-
-4. Install [Trunk](https://trunk-rs.github.io/trunk/), the WASM bundler; e.g.:
-
-    cargo install just
-
-5. Optionally install [Just](https://github.com/casey/just/blob/master/README.md#packages), the task runner; e.g.:
+4. Optionally install [Just](https://github.com/casey/just/blob/master/README.md#packages), the task runner; e.g.:
 
     cargo install just
 
@@ -36,9 +31,6 @@ mv uncle-main uncle
 # Install Rust, ONLY if you don't have it already.
 # (On Windows, run `rustup-init.exe`.)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# Update Rust.
-rustup update
 
 # Install Just and Trunk:
 cargo install just trunk

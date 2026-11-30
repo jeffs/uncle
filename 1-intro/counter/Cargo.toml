@@ -4,6 +4,7 @@ members = ["cli","shared", "web"]
 
 [workspace.package]
 edition = "2024"
+rust-version = "1.100"
 
 [workspace.dependencies]
 # Crux v0.21 includes significant improvements, but has no official release yet.
