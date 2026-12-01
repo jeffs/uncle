@@ -35,14 +35,14 @@ cd ~/git/uncle/1-intro/counter
   + No need for special `for`; isn't that glorious?
   + Fancy lists do need [keys](https://docs.rs/leptos/latest/leptos/control_flow/fn.For.html).
   + Make some changes.
-- Counter CLI
+- Counter CLI: `cargo run -p counter-cli`
 
 ## 2. Advent 2015, Day 1
 
 Challenge:
 
 - ```sh
-  cd ../2-advent/day1-skeleton
+  cd ../../2-advent/day1-skeleton
   ```
 - <https://adventofcode.com/2015/day/1>
 - web, shared, your code here
@@ -52,7 +52,7 @@ Challenge:
 
 Aside:
 
-- CLI: `echo '(((' | cargo run`
+- CLI: `echo '(((' | cargo run -p day1-skeleton-cli`
 - logging: `log`, `env-logger` and `console-log`, `web-sys`. 
 - lint: `allow_attributes`, `indexing_slicing`
 - `rust-toolchain.toml`
@@ -62,7 +62,7 @@ Aside:
 Solution:
 
 - ```sh
-  cd ../2-advent/day1-solution
+  cd ../day1-solution
   ```
 - The app keeps working offline
 - Did anybody use a fold, or alternative solution?
@@ -78,7 +78,7 @@ Collatz:
 Challenges:
 
 - ```sh
-  cd ../3-animation/day1-skeleton/
+  cd ../../3-animation/day1-skeleton/
   ```
 - Control the input -- Just like Collatz
 - Add a progress bar -- Not possible in Collatz!
@@ -101,6 +101,6 @@ Aside:
   + The loop, in `advance`, is fancy to accomodate dynamic speed
 - CLI
   ```sh
-  cd ../3-animation/collatz/cli
+  cd ../collatz/cli
   cargo run 670617279 $(tput cols)| bat -pl C
   ```
