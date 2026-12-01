@@ -79,7 +79,7 @@ impl Direction {
 }
 
 struct SpeedModel {
-    /// UI control value from which `speed_computed` is calculated.
+    /// UI control value from which `computed` is calculated.
     slider: usize,
     /// How many steps to process per `SPEED_DIV` animation frames.
     computed: usize,

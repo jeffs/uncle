@@ -49,7 +49,7 @@ pub enum Effect {
 }
 
 struct SpeedModel {
-    /// UI control value from which `speed_computed` is calculated.
+    /// UI control value from which `computed` is calculated.
     slider: usize,
     /// How many steps to process per `SPEED_DIV` animation frames.
     computed: usize,
@@ -147,7 +147,7 @@ pub struct ViewModel {
 #[derive(Default)]
 pub struct App;
 
-/// Renders, and requests another frame if directions remain.
+/// Renders, and requests another frame if steps remain.
 fn animate(model: &Model) -> Command<Effect, Event> {
     if model.needs_step() {
         render().and(Command::request_from_shell(RenderFrameOperation).then_send(|()| Event::Step))

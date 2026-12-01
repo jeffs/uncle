@@ -6,7 +6,7 @@ use shared::{Core, Effect, Event, ViewModel};
 
 #[derive(Clone)]
 pub struct Context {
-    /// `Rc` to allow sharing by callbacks, particularly animation frames.
+    /// `Rc` to allow sharing by callbacks.
     core: Rc<Core>,
     /// Written on render, read via [`Self::view()`].
     view: RwSignal<ViewModel>,

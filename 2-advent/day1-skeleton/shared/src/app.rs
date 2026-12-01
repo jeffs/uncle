@@ -86,7 +86,7 @@ impl CruxApp for App {
 mod tests {
     use super::*;
 
-    /// Resolves animation frames. Render is a no-op.
+    /// Consumes effects. Render is a no-op.
     fn process_effects(effects: impl Iterator<Item = Effect>) {
         for effect in effects {
             match effect {
