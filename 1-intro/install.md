@@ -16,9 +16,9 @@
 
        cargo binstall just trunk
 
-5. Run the first day1-skeleton:
+5. Run the counter example:
 
-       cd uncle/2-advent/day1-skeleton
+       cd uncle/1-intro/counter
        just dev
 
 Useful commands:
