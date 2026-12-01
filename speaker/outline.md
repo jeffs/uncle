@@ -102,5 +102,5 @@ Aside:
 - CLI
   ```sh
   cd ../3-animation/collatz/cli
-  cargo run 670617279 | bat -pl C
+  cargo run 670617279 $(tput cols)| bat -pl C
   ```
