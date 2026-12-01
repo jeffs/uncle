@@ -16,6 +16,11 @@
 
        cargo binstall just trunk
 
+5. Run the first day1-skeleton:
+
+       cd uncle/2-advent/day1-skeleton
+       just dev
+
 Useful commands:
 
 ```sh

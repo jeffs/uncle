@@ -4,17 +4,24 @@ Hello, Rust UnConf 2026!
 
 **DO THIS FIRST:**
 
-```sh
-# Clone the workshop repo.
-git clone https://github.com/jeffs/uncle
+1. Clone the workshop repo:
 
-# Install the task runner and the WebAssembly bundler.
-cargo install just trunk
+       git clone https://github.com/jeffs/uncle
 
-# Start the dev server.
-cd uncle/1-intro/counter
-just dev
-```
+2. Make sure you have [Rust](https://rustup.rs/) installed through rustup.
+
+3. Install the task runner and the WebAssembly bundler:
+
+       cargo install just trunk
+
+4. Run the first day1-skeleton:
+
+       cd uncle/2-advent/day1-skeleton
+       just dev
+
+If you'd prefer prebuilt binaries instead of compiling Just and Trunk, see the [detailed setup steps](exercise.md).
+
+Each project is its own Cargo workspace, so open a project directory such as `uncle/1-intro/counter` in your editor, not the repo root; rust-analyzer finds no workspace at the root.
 
 ## WHO
 
