@@ -97,5 +97,5 @@ pub fn root() -> impl IntoView {
                 .child(row("Last", move || view.get().path.last().copied())),
         );
 
-    (h1().child("2015 Day 1"), main)
+    (h1().child("Collatz"), main)
 }
