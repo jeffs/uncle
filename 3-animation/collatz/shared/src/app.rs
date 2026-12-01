@@ -79,24 +79,46 @@ pub struct Model {
     speed: SpeedModel,
 }
 
+fn checked_mul_add(multiplicand: u64, multiplier: u64, addend: u64) -> Option<u64> {
+    multiplicand.checked_mul(multiplier)?.checked_add(addend)
+}
+
 /// Implements the [Collatz map](https://oeis.org/A006370), aka the "3x+1" map.
-const fn collatz(value: u64) -> u64 {
+///
+/// # Limitations
+///
+/// Returns `None` if the result would overflow.
+fn collatz(value: u64) -> Option<u64> {
     if value.is_multiple_of(2) {
-        value / 2
+        Some(value / 2)
+    } else if let some @ Some(_) = checked_mul_add(value, 3, 1) {
+        some
     } else {
-        value.wrapping_mul(3).wrapping_add(1)
+        log::error!("overflow on collatz({value})");
+        None
     }
 }
 
 impl Model {
-    /// Returns true unless the last element of `path` is a value other than 1.
+    /// Returns the value the next step would append to `path`, if any.
+    ///
+    /// Paths end at 1, or wherever the next value would overflow `u64`.
+    fn next(&self) -> Option<u64> {
+        self.path
+            .last()
+            .copied()
+            .filter(|&n| n != 1) // “Are we there yet?”
+            .and_then(collatz)
+    }
+
+    /// Returns true if another step should (and safely can) be taken.
     fn needs_step(&self) -> bool {
-        self.path.last().is_some_and(|v| *v != 1)
+        self.next().is_some()
     }
 
     /// Take a single step on the path.
     fn step(&mut self) {
-        self.path.extend(self.path.last().copied().map(collatz));
+        self.path.extend(self.next());
     }
 
     /// Take however many steps `speed` dictates.
@@ -247,6 +269,16 @@ mod tests {
             run(Event::Start(start), &mut model);
             assert_eq!(model.path, want);
         }
+    }
+
+    #[test]
+    fn app_stops_before_overflow() {
+        let mut model = Model::default();
+        run(Event::Start(u64::MAX), &mut model);
+        assert_eq!(model.path, [u64::MAX]);
+
+        run(Event::Start(12_327_829_503), &mut model);
+        assert_eq!(model.path.last(), Some(&6_907_466_304_801_683_909));
     }
 
     #[test]

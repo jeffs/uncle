@@ -1,14 +1,13 @@
 use shared::{Core, Effect, Event, ViewModel};
 
-const WIDTH: u64 = 200;
+/// `u128` to multiply a `u64` without risk of overflow.
+const WIDTH: u128 = 200;
 
 fn render(view: &ViewModel) {
-    let Some(max) = view.path.iter().max() else {
+    let [Some(&max), Some(&last)] = [view.path.iter().max(), view.path.last()] else {
         return;
     };
-    let Some(last) = view.path.last() else {
-        return;
-    };
+    let [last, max] = [last, max].map(u128::from);
     let indent = (last * WIDTH / max)
         .try_into()
         .inspect_err(|e| eprintln!("error: computing indent: {e}"))
