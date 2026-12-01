@@ -1,6 +1,6 @@
 # 1 - Introduction
 
-Hello, Rust Unconf 2026!
+Hello, Rust UnConf 2026!
 
 **DO THIS FIRST:**
 

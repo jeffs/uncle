@@ -6,7 +6,7 @@ This is a stripped down version of the official Crux [counter] example.
 
 [counter]: https://github.com/redbadger/crux/tree/master/examples/counter
 
-The `shared` directory is a crate that implements the shared crux core. It defines:
+The `shared` directory is a crate that implements the shared Crux core. It defines:
 
 - `Event` enumerates *inputs* to the application
 - `Effect` enumerates *outputs* of the application

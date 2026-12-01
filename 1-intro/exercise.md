@@ -1,4 +1,4 @@
-1. Clone the [repo](https://github.com/jeffs/uncle) or download the zip file; e.g:
+1. Clone the [repo](https://github.com/jeffs/uncle) or download the zip file; e.g.:
 
        git clone https://github.com/jeffs/uncle
 
