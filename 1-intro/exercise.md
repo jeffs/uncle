@@ -1,22 +1,20 @@
 1. Clone the [repo](https://github.com/jeffs/uncle) or download the zip file; e.g:
 
-    git clone https://github.com/jeffs/uncle
+       git clone https://github.com/jeffs/uncle
 
-2. Install or update [Rust](https://rustup.rs/); e.g.:
+2. Install [Rust](https://rustup.rs/) through rustup, if you don't have it already.
+   The first `cargo` command you run in this repo installs Rust 1.100.1 and its WebAssembly target automatically.
 
-    rustup update
+3. Install [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), which downloads prebuilt binaries.
+   On macOS:
 
-3. Install the WebAssembly compiler back end:
+       brew install cargo-binstall
 
-    rustup target add wasm32-unknown-unknown
+   On Linux and Windows, follow the [installation instructions](https://github.com/cargo-bins/cargo-binstall#installation).
 
-4. Install [Trunk](https://trunk-rs.github.io/trunk/), the WASM bundler; e.g.:
+4. Install [Trunk](https://trunk-rs.github.io/trunk/), the WASM bundler, and [Just](https://github.com/casey/just/blob/master/README.md#packages), the task runner:
 
-    cargo install just
-
-5. Optionally install [Just](https://github.com/casey/just/blob/master/README.md#packages), the task runner; e.g.:
-
-    cargo install just
+       cargo binstall just trunk
 
 Useful commands:
 
@@ -37,9 +35,9 @@ mv uncle-main uncle
 # (On Windows, run `rustup-init.exe`.)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
-# Update Rust.
-rustup update
+# Install cargo-binstall on macOS.
+brew install cargo-binstall
 
-# Install Just and Trunk:
-cargo install just trunk
+# Install Just and Trunk.
+cargo binstall just trunk
 ```

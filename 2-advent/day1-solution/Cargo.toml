@@ -4,6 +4,7 @@ members = ["cli","shared", "web"]
 
 [workspace.package]
 edition = "2024"
+rust-version = "1.100"
 
 [workspace.dependencies]
 crux_core = { git = "https://github.com/redbadger/crux", rev = "16b9177756b0e54ae4b3fbd90705b8ec9b5fb063" }

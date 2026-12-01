@@ -2,26 +2,39 @@
 
 Hello, Rust Unconf 2026!
 
+**DO THIS FIRST:**
+
+```sh
+# Clone the workshop repo.
+git clone https://github.com/jeffs/uncle
+
+# Install the task runner and the WebAssembly bundler.
+cargo install just trunk
+
+# Start the dev server.
+cd uncle/1-intro/counter
+just dev
+```
+
 ## WHO
 
 Me: **Jeff Schwab**, a freelance software engineer in NYC. Learn more at [unbuggy.com](https://unbuggy.com/).
-<!-- availability -->
 
 You: **Rustaceans** (or aspiring Rustaceans) who want to build portable, fast, interactive applications with rock solid core logic.
 
 ## WHAT
 
-**A workshop.** I'll give you quick walk-throughs of various topics, then for each, offer you a coding exercise with an existing skeleton. The exercises are optional, and while folks work on them we can discuss related subjects.
+**A workshop on portable UI development.** We'll walk through various topics, and as we go, I'll offer you a few short coding exercises with starter skeletons. The exercises are optional, and while folks work on them we can discuss related subjects.
 
 ## WHEN and WHERE
 
 The workshop: **Here and now.**
 
-The application framework: **Any time, any place.** (Or at least, all major platforms, now and in the foreseeable future.)
+The application framework: **Any time, any place.** Or at least, all major platforms, now and in the foreseeable future.
 
-The UI framework: **The Web**, or apps based on Tauri, Electron, etc.,
+The UI framework: **The Web**, and containers like Tauri and Electron.
 
-The semantic lessons: **Where/whenever** human/computer interaction must be backed by cold hard logic.
+The semantic lessons: **Where and whenever** human/computer interaction must be backed by cold hard logic.
 
 ## HOW
 
@@ -58,10 +71,7 @@ In this workshop, we'll focus on:
 
 - Do the right thing fast.
 - Think, communicate, and reason clearly.
-  <!-- machine code, algebraic data types -->
 
 ## WHY
 
-Because **interactivity matters**. Humans are messy, fickle beasts with varying sets of abilities. Computers give us access to almost unlimited rigor and precision, but only to the extent that UI can close the loop between our minds and our machines.
-
-<!-- Leptos because portability, interop. Rust because interop; e.g., a GPUI shell would be straightforward. -->
+Because **interactivity matters**. Humans are messy, fickle beasts with varying sets of abilities. Computers give us rigor and precision, but only to the extent that UI can close the loop between mind and machine.

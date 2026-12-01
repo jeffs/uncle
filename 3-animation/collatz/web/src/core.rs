@@ -2,39 +2,45 @@ use std::rc::Rc;
 
 use leptos::prelude::*;
 
-use shared::{App, Effect, Event, ViewModel};
+use shared::{Core, Effect, Event, ViewModel};
 
 pub use shared::SPEED_MAX;
 
 #[derive(Clone)]
 pub struct Context {
     /// `Rc` to allow sharing by callbacks, particularly animation frames.
-    core: Rc<shared::Core<App>>,
+    core: Rc<Core>,
     /// Written on render, read via [`Self::view()`].
     view: RwSignal<ViewModel>,
 }
 
+fn summarize_path(path: &[u64]) -> String {
+    let first = path.first();
+    let last = path.last();
+    format!("first = {first:?}, last = {last:?}")
+}
+
 impl Context {
     pub fn new() -> Self {
-        let core = Rc::new(shared::Core::new());
+        let core = Rc::new(Core::new());
         let view = RwSignal::new(core.view());
         Self { core, view }
     }
 
     fn process_effect(&self, effect: Effect) {
-        log::debug!("{effect:?}");
+        log::debug!(
+            "Effect::{effect:?}; {}",
+            summarize_path(&self.core.view().path)
+        );
         match effect {
             Effect::Render(_) => {
-                self.view.update(|view| *view = self.core.view());
+                self.view.update(|v| *v = self.core.view());
             }
             Effect::RenderFrame(mut request) => {
                 let ctx = self.clone();
-                request_animation_frame(move || {
-                    let effects = ctx
-                        .core
-                        .resolve(&mut request, ())
-                        .expect("resolving animation frame");
-                    ctx.process_effects(effects);
+                request_animation_frame(move || match ctx.core.resolve(&mut request, ()) {
+                    Ok(effects) => ctx.process_effects(effects),
+                    Err(error) => log::error!("resolving animation frame: {error}"),
                 });
             }
         }
@@ -47,7 +53,7 @@ impl Context {
     }
 
     pub fn update(&self, event: Event) {
-        log::debug!("{event:?}");
+        log::debug!("Event::{event:?}");
         self.process_effects(self.core.process_event(event));
     }
 

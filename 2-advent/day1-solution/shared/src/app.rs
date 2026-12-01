@@ -1,5 +1,5 @@
 use crux_core::{
-    App, Command,
+    App as CruxApp, Command,
     macros::effect,
     render::{RenderOperation, render},
 };
@@ -44,7 +44,7 @@ pub struct ViewModel {
 }
 
 #[derive(Default)]
-pub struct Day1;
+pub struct App;
 
 /// Returns the floor to which the directions take Santa.
 fn solve(directions: &[Direction]) -> i32 {
@@ -71,7 +71,7 @@ fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
     render()
 }
 
-impl App for Day1 {
+impl CruxApp for App {
     type Event = Event;
     type Model = Model;
     type ViewModel = ViewModel;
@@ -103,10 +103,10 @@ mod tests {
 
     /// Processes the event and resolves requests until no commands remain.
     fn run(event: Event, model: &mut Model) {
-        let mut commands = vec![Day1.update(event, model)];
+        let mut commands = vec![App.update(event, model)];
         while let Some(mut command) = commands.pop() {
             process_effects(command.effects());
-            commands.extend(command.events().map(|event| Day1.update(event, model)));
+            commands.extend(command.events().map(|event| App.update(event, model)));
         }
     }
 
@@ -122,7 +122,7 @@ mod tests {
             for input in inputs {
                 let mut model = Model::default();
                 run(Event::Input(input.to_string()), &mut model);
-                assert_eq!(Day1.view(&model).floor, want, "{input}");
+                assert_eq!(App.view(&model).floor, want, "{input}");
             }
         }
     }

@@ -13,11 +13,11 @@ pub fn root() -> impl IntoView {
     let ctx = Context::new();
     let view = ctx.view();
 
-    let buttons = [Event::Decrement, Event::Reset, Event::Increment].map(|e| {
+    let buttons = [Event::Decrement, Event::Reset, Event::Increment].map(|event| {
         let ctx = ctx.clone();
         button()
-            .child(format!("{e:?}"))
-            .on(ev::click, move |_| ctx.update(e))
+            .child(format!("{event:?}"))
+            .on(ev::click, move |_| ctx.update(event))
     });
 
     let main = html::main().child((
