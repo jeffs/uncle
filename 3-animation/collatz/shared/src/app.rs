@@ -49,7 +49,7 @@ pub enum Effect {
 }
 
 struct SpeedModel {
-    /// UI control value from which `speed_computed` is calculated.
+    /// UI control value from which `computed` is calculated.
     slider: usize,
     /// How many steps to process per `SPEED_DIV` animation frames.
     computed: usize,
@@ -79,24 +79,46 @@ pub struct Model {
     speed: SpeedModel,
 }
 
+fn checked_mul_add(multiplicand: u64, multiplier: u64, addend: u64) -> Option<u64> {
+    multiplicand.checked_mul(multiplier)?.checked_add(addend)
+}
+
 /// Implements the [Collatz map](https://oeis.org/A006370), aka the "3x+1" map.
-const fn collatz(value: u64) -> u64 {
+///
+/// # Limitations
+///
+/// Returns `None` if the result would overflow.
+fn collatz(value: u64) -> Option<u64> {
     if value.is_multiple_of(2) {
-        value / 2
+        Some(value / 2)
+    } else if let some @ Some(_) = checked_mul_add(value, 3, 1) {
+        some
     } else {
-        value.wrapping_mul(3).wrapping_add(1)
+        log::error!("overflow on collatz({value})");
+        None
     }
 }
 
 impl Model {
-    /// Returns true unless the last element of `path` is a value other than 1.
+    /// Returns the value the next step would append to `path`, if any.
+    ///
+    /// Paths end at 1, or wherever the next value would overflow `u64`.
+    fn next(&self) -> Option<u64> {
+        self.path
+            .last()
+            .copied()
+            .filter(|&n| n != 1) // “Are we there yet?”
+            .and_then(collatz)
+    }
+
+    /// Returns true if another step should (and safely can) be taken.
     fn needs_step(&self) -> bool {
-        self.path.last().is_some_and(|v| *v != 1)
+        self.next().is_some()
     }
 
     /// Take a single step on the path.
     fn step(&mut self) {
-        self.path.extend(self.path.last().copied().map(collatz));
+        self.path.extend(self.next());
     }
 
     /// Take however many steps `speed` dictates.
@@ -107,7 +129,8 @@ impl Model {
         // last time speed was set.
         let got = self.path.len() - self.speed.last_len;
         let want = self.speed.frames * self.speed.computed / SPEED_DIV;
-        for _ in got..want {
+        let mut steps = got..want;
+        while steps.next().is_some() && self.needs_step() {
             self.step();
         }
     }
@@ -124,7 +147,7 @@ pub struct ViewModel {
 #[derive(Default)]
 pub struct App;
 
-/// Renders, and requests another frame if directions remain.
+/// Renders, and requests another frame if steps remain.
 fn animate(model: &Model) -> Command<Effect, Event> {
     if model.needs_step() {
         render().and(Command::request_from_shell(RenderFrameOperation).then_send(|()| Event::Step))
@@ -139,7 +162,7 @@ fn update_start(start: u64, model: &mut Model) -> Command<Effect, Event> {
     }
     let already_animating = model.needs_step();
     model.path = vec![start];
-    model.speed.last_len = 0;
+    model.speed.last_len = model.path.len();
     model.speed.frames = 0;
     if already_animating {
         render()
@@ -245,6 +268,34 @@ mod tests {
             let mut model = Model::default();
             run(Event::Start(start), &mut model);
             assert_eq!(model.path, want);
+        }
+    }
+
+    #[test]
+    fn first_frame_takes_a_step() {
+        let mut model = Model::default();
+        drop(App.update(Event::Start(3), &mut model));
+        drop(App.update(Event::Step, &mut model));
+        assert_eq!(model.path, [3, 10]);
+    }
+
+    #[test]
+    fn app_stops_before_overflow() {
+        let mut model = Model::default();
+        run(Event::Start(u64::MAX), &mut model);
+        assert_eq!(model.path, [u64::MAX]);
+
+        run(Event::Start(12_327_829_503), &mut model);
+        assert_eq!(model.path.last(), Some(&6_907_466_304_801_683_909));
+    }
+
+    #[test]
+    fn app_stops_at_one_at_any_speed() {
+        for slider in [1, SPEED_DIV, SPEED_DIV + SPEED_DIV / 2, SPEED_MAX] {
+            let mut model = Model::default();
+            run(Event::Speed(slider), &mut model);
+            run(Event::Start(4), &mut model);
+            assert_eq!(model.path, [4, 2, 1], "slider {slider}");
         }
     }
 }

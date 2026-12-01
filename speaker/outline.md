@@ -35,14 +35,14 @@ cd ~/git/uncle/1-intro/counter
   + No need for special `for`; isn't that glorious?
   + Fancy lists do need [keys](https://docs.rs/leptos/latest/leptos/control_flow/fn.For.html).
   + Make some changes.
-- Counter CLI
+- Counter CLI: `cargo run -p counter-cli`
 
 ## 2. Advent 2015, Day 1
 
 Challenge:
 
 - ```sh
-  cd ../2-advent/day1-skeleton
+  cd ../../2-advent/day1-skeleton
   ```
 - <https://adventofcode.com/2015/day/1>
 - web, shared, your code here
@@ -52,8 +52,8 @@ Challenge:
 
 Aside:
 
-- CLI: `echo '(((' | cargo run`
-- logging: `log`, `env-logger` and `console-log`, `web-sys`. 
+- CLI: `echo '(((' | cargo run -p day1-skeleton-cli`
+- logging: `log`, `env_logger` and `console_log`, `web-sys`.
 - lint: `allow_attributes`, `indexing_slicing`
 - `rust-toolchain.toml`
 - Trunk; Just vs. xtask; `~/git/sites/app/crates/matchess/web/Trunk.toml`
@@ -62,7 +62,7 @@ Aside:
 Solution:
 
 - ```sh
-  cd ../2-advent/day1-solution
+  cd ../day1-solution
   ```
 - The app keeps working offline
 - Did anybody use a fold, or alternative solution?
@@ -78,11 +78,11 @@ Collatz:
 Challenges:
 
 - ```sh
-  cd ../3-animation/day1-skeleton/
+  cd ../../3-animation/day1-skeleton/
   ```
 - Control the input -- Just like Collatz
 - Add a progress bar -- Not possible in Collatz!
-- Fix the O(N²) `.max()`-per-frame 
+- Fix the O(N²) `.max()`-per-frame
 - Add a CLI
 - Use the Crux [`Time` capability][time] to normalize the animation to steps per millisecond, rather than steps per frame.
 
@@ -95,12 +95,12 @@ Aside:
   + "Properties" are parameters. The builder API remains glorious.
 - Animation is a whole thing, but the idea is to add an Effect for rAF
   + `RenderFrameOperation`, `OperationKind::Request`
-  + `Command::then_send`
-  + `requestion_animation_frame`, `resolve`
+  + `Command::request_from_shell(..).then_send`
+  + `request_animation_frame`, `resolve`
 - `fn collatz` is very similar to our earlier `fn solve`, but it's a single step
-  + The loop, in `advance`, is fancy to accomodate dynamic speed
+  + The loop, in `advance`, is fancy to accommodate dynamic speed
 - CLI
   ```sh
-  cd ../3-animation/collatz/cli
-  cargo run 670617279 | bat -pl C
+  cd ../collatz/cli
+  cargo run 670617279 $(tput cols)| bat -pl C
   ```

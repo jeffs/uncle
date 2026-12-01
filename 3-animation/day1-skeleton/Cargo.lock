@@ -366,7 +366,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "day1-animation-solution-shared"
+name = "day1-animation-skeleton-shared"
 version = "0.1.0"
 dependencies = [
  "crux_core",
@@ -374,12 +374,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "day1-animation-solution-web"
+name = "day1-animation-skeleton-web"
 version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
  "console_log",
- "day1-animation-solution-shared",
+ "day1-animation-skeleton-shared",
  "leptos",
  "log",
  "web-sys",

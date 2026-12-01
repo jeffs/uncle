@@ -79,7 +79,7 @@ impl Direction {
 }
 
 struct SpeedModel {
-    /// UI control value from which `speed_computed` is calculated.
+    /// UI control value from which `computed` is calculated.
     slider: usize,
     /// How many steps to process per `SPEED_DIV` animation frames.
     computed: usize,
@@ -192,14 +192,14 @@ fn animate(model: &Model) -> Command<Effect, Event> {
 }
 
 fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
-    let Some(directions) = input.chars().map(Direction::from_char).collect() else {
+    let Some(directions) = input.trim_end().chars().map(Direction::from_char).collect() else {
         log::trace!("input should contain only parentheses");
         return Command::done();
     };
     let already_animating = model.needs_step();
     model.directions = directions;
     model.floors = vec![0];
-    model.speed.last_len = 0;
+    model.speed.last_len = model.floors.len();
     model.speed.frames = 0;
     if already_animating {
         render()
@@ -301,6 +301,14 @@ mod tests {
     }
 
     #[test]
+    fn first_frame_takes_a_step() {
+        let mut model = Model::default();
+        drop(App.update(Event::Input("((".to_string()), &mut model));
+        drop(App.update(Event::Step, &mut model));
+        assert_eq!(model.floors, [0, 1]);
+    }
+
+    #[test]
     fn input_while_animating_does_not_request_second_frame() {
         let mut model = Model::default();
         let mut first = App.update(Event::Input("((".to_string()), &mut model);
@@ -315,6 +323,13 @@ mod tests {
         let mut model = Model::default();
         run(Event::Input("(x".to_string()), &mut model);
         assert_eq!(App.view(&model).input, "");
+    }
+
+    #[test]
+    fn trailing_newline_is_ignored() {
+        let mut model = Model::default();
+        run(Event::Input("(((\n".to_string()), &mut model);
+        assert_eq!(App.view(&model).floor(), 3);
     }
 
     #[test]

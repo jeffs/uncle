@@ -19,8 +19,13 @@ fn starter_input(ctx: Context, value: Memo<Option<u64>>) -> impl IntoView {
         .autofocus(true)
         .prop("value", value)
         .on(ev::input, move |event| {
+            // Let the user clear the field to type a new number.
+            let text = event_target_value(&event);
+            if text.is_empty() {
+                return;
+            }
             // Send the input to the core.
-            if let Ok(number) = event_target_value(&event).parse() {
+            if let Ok(number) = text.parse() {
                 ctx.update(Event::Start(number));
             }
             // Don't let the controlled component update itself.
@@ -92,5 +97,5 @@ pub fn root() -> impl IntoView {
                 .child(row("Last", move || view.get().path.last().copied())),
         );
 
-    (h1().child("2015 Day 1"), main)
+    (h1().child("Collatz"), main)
 }

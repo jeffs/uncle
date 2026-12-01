@@ -1,4 +1,4 @@
-1. Clone the [repo](https://github.com/jeffs/uncle) or download the zip file; e.g:
+1. Clone the [repo](https://github.com/jeffs/uncle) or download the zip file; e.g.:
 
        git clone https://github.com/jeffs/uncle
 
@@ -15,6 +15,11 @@
 4. Install [Trunk](https://trunk-rs.github.io/trunk/), the WASM bundler, and [Just](https://github.com/casey/just/blob/master/README.md#packages), the task runner:
 
        cargo binstall just trunk
+
+5. Run the first day1-skeleton:
+
+       cd uncle/2-advent/day1-skeleton
+       just dev
 
 Useful commands:
 

@@ -1,5 +1,5 @@
 [package]
-name = "day1-animation-solution-web"
+name = "day1-animation-skeleton-web"
 version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -11,7 +11,7 @@ console_error_panic_hook.workspace = true
 console_log.workspace = true
 leptos = { version = "0.8.20", features = ["csr"] }
 log.workspace = true
-shared = { package = "day1-animation-solution-shared", path = "../shared" }
+shared = { package = "day1-animation-skeleton-shared", path = "../shared" }
 web-sys = { workspace = true, features = ["CanvasRenderingContext2d", "HtmlCanvasElement", "Location", "UrlSearchParams", "Window"] }
 
 [lints]

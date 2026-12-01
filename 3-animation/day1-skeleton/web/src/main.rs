@@ -20,7 +20,7 @@ fn log_level() -> Result<log::Level, String> {
     }
 }
 
-/// Iniializes the `console_log` crate.
+/// Initializes the `console_log` crate.
 fn init_console_log(level: log::Level) {
     if let Err(err) = console_log::init_with_level(level) {
         // Scream into the void.
@@ -31,5 +31,5 @@ fn init_console_log(level: log::Level) {
 fn main() {
     console_error_panic_hook::set_once();
     init_console_log(log_level().expect("bad log level"));
-    leptos::mount::mount_to_body(day1_animation_solution_web::root);
+    leptos::mount::mount_to_body(day1_animation_skeleton_web::root);
 }
