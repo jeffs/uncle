@@ -162,7 +162,7 @@ fn update_start(start: u64, model: &mut Model) -> Command<Effect, Event> {
     }
     let already_animating = model.needs_step();
     model.path = vec![start];
-    model.speed.last_len = 0;
+    model.speed.last_len = model.path.len();
     model.speed.frames = 0;
     if already_animating {
         render()
@@ -269,6 +269,14 @@ mod tests {
             run(Event::Start(start), &mut model);
             assert_eq!(model.path, want);
         }
+    }
+
+    #[test]
+    fn first_frame_takes_a_step() {
+        let mut model = Model::default();
+        drop(App.update(Event::Start(3), &mut model));
+        drop(App.update(Event::Step, &mut model));
+        assert_eq!(model.path, [3, 10]);
     }
 
     #[test]

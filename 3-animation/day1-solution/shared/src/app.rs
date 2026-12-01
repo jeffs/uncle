@@ -199,7 +199,7 @@ fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
     let already_animating = model.needs_step();
     model.directions = directions;
     model.floors = vec![0];
-    model.speed.last_len = 0;
+    model.speed.last_len = model.floors.len();
     model.speed.frames = 0;
     if already_animating {
         render()
@@ -298,6 +298,14 @@ mod tests {
         let mut model = Model::default();
         run(Event::Input("(()".to_string()), &mut model);
         assert_eq!(model.floors, [0, 1, 2, 1]);
+    }
+
+    #[test]
+    fn first_frame_takes_a_step() {
+        let mut model = Model::default();
+        drop(App.update(Event::Input("((".to_string()), &mut model));
+        drop(App.update(Event::Step, &mut model));
+        assert_eq!(model.floors, [0, 1]);
     }
 
     #[test]
