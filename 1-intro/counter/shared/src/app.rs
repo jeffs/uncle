@@ -11,7 +11,7 @@ pub enum Event {
     Reset,
 }
 
-#[cfg_attr(debug_assertions, effect)]
+#[effect]
 #[derive(Debug)]
 pub enum Effect {
     Render(RenderOperation),
