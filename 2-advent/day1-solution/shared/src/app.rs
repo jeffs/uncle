@@ -60,6 +60,7 @@ fn solve(directions: &[Direction]) -> i32 {
 
 fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
     let directions = input
+        .trim_end()
         .chars()
         .map(Direction::from_char)
         .collect::<Option<Vec<_>>>();
@@ -108,6 +109,13 @@ mod tests {
             process_effects(command.effects());
             commands.extend(command.events().map(|event| App.update(event, model)));
         }
+    }
+
+    #[test]
+    fn trailing_newline_is_ignored() {
+        let mut model = Model::default();
+        run(Event::Input("(((\n".to_string()), &mut model);
+        assert_eq!(App.view(&model).floor, 3);
     }
 
     #[test]

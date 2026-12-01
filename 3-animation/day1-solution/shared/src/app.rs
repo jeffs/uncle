@@ -192,7 +192,7 @@ fn animate(model: &Model) -> Command<Effect, Event> {
 }
 
 fn update_input(input: &str, model: &mut Model) -> Command<Effect, Event> {
-    let Some(directions) = input.chars().map(Direction::from_char).collect() else {
+    let Some(directions) = input.trim_end().chars().map(Direction::from_char).collect() else {
         log::trace!("input should contain only parentheses");
         return Command::done();
     };
@@ -323,6 +323,13 @@ mod tests {
         let mut model = Model::default();
         run(Event::Input("(x".to_string()), &mut model);
         assert_eq!(App.view(&model).input, "");
+    }
+
+    #[test]
+    fn trailing_newline_is_ignored() {
+        let mut model = Model::default();
+        run(Event::Input("(((\n".to_string()), &mut model);
+        assert_eq!(App.view(&model).floor(), 3);
     }
 
     #[test]
