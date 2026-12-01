@@ -107,7 +107,8 @@ impl Model {
         // last time speed was set.
         let got = self.path.len() - self.speed.last_len;
         let want = self.speed.frames * self.speed.computed / SPEED_DIV;
-        for _ in got..want {
+        let mut steps = got..want;
+        while steps.next().is_some() && self.needs_step() {
             self.step();
         }
     }
@@ -245,6 +246,16 @@ mod tests {
             let mut model = Model::default();
             run(Event::Start(start), &mut model);
             assert_eq!(model.path, want);
+        }
+    }
+
+    #[test]
+    fn app_stops_at_one_at_any_speed() {
+        for slider in [1, SPEED_DIV, SPEED_DIV + SPEED_DIV / 2, SPEED_MAX] {
+            let mut model = Model::default();
+            run(Event::Speed(slider), &mut model);
+            run(Event::Start(4), &mut model);
+            assert_eq!(model.path, [4, 2, 1], "slider {slider}");
         }
     }
 }
