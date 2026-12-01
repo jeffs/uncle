@@ -1,6 +1,6 @@
 # Outline
 
-These are notes for the speak. Pay no attention to the man behind the curtain! Move along, nothing to see here.
+These are notes for the speaker. Pay no attention to the man behind the curtain! Move along, nothing to see here.
 
 ## 1. Intro
 
