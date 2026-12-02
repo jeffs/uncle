@@ -82,20 +82,16 @@ pub fn root() -> impl IntoView {
     let speed = Memo::new(move |_| view.get().speed);
     let path = Memo::new(move |_| view.get().path);
 
-    let main = html::main()
-        .child(
-            section()
-                .child(h2().child("Input"))
-                .child(starter_input(ctx.clone(), start))
-                .child(row("Speed", speed_slider(ctx, speed))),
-        )
-        .child(
-            section()
-                .class("output")
-                .child(h2().child("Output"))
-                .child(path_canvas(path))
-                .child(row("Last", move || view.get().path.last().copied())),
-        );
+    let main = html::main().child((
+        section()
+            .child(h2().child("Input"))
+            .child(starter_input(ctx.clone(), start))
+            .child(row("Speed", speed_slider(ctx, speed))),
+        section()
+            .child(h2().child("Output"))
+            .child(path_canvas(path))
+            .child(row("Last", move || view.get().path.last().copied())),
+    ));
 
     (h1().child("Collatz"), main)
 }

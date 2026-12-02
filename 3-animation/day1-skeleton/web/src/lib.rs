@@ -68,20 +68,16 @@ pub fn root() -> impl IntoView {
     let speed = Memo::new(move |_| view.get().speed);
     let floors = Memo::new(move |_| view.get().floors);
 
-    let main = html::main()
-        .child(
-            section()
-                .child(h2().child("Input"))
-                .child(input_textarea(ctx.clone(), input))
-                .child(row("Speed", speed_slider(ctx, speed))),
-        )
-        .child(
-            section()
-                .class("output")
-                .child(h2().child("Output"))
-                .child(floors_canvas(floors))
-                .child(row("Floor", move || view.get().floor())),
-        );
+    let main = html::main().child((
+        section()
+            .child(h2().child("Input"))
+            .child(input_textarea(ctx.clone(), input))
+            .child(row("Speed", speed_slider(ctx, speed))),
+        section()
+            .child(h2().child("Output"))
+            .child(floors_canvas(floors))
+            .child(row("Floor", move || view.get().floor())),
+    ));
 
     (h1().child("2015 Day 1"), main)
 }

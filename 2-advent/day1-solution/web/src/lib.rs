@@ -31,18 +31,14 @@ pub fn root() -> impl IntoView {
     let ctx = Context::new();
     let view = ctx.view();
 
-    let main = html::main()
-        .child(
-            section()
-                .child(h2().child("Input"))
-                .child(input_textarea(ctx)),
-        )
-        .child(
-            section()
-                .class("output")
-                .child(h2().child("Output"))
-                .child(row("Floor", move || view.get().floor)),
-        );
+    let main = html::main().child((
+        section()
+            .child(h2().child("Input"))
+            .child(input_textarea(ctx)),
+        section()
+            .child(h2().child("Output"))
+            .child(row("Floor", move || view.get().floor)),
+    ));
 
     (h1().child("2015 Day 1"), main)
 }

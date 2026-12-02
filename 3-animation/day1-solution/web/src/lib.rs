@@ -77,21 +77,17 @@ pub fn root() -> impl IntoView {
         .value(move || view.get().index())
         .max(move || input.get().len());
 
-    let main = html::main()
-        .child(
-            section()
-                .child(h2().child("Input"))
-                .child(input_textarea(ctx.clone(), input))
-                .child(row("Speed", speed_slider(ctx, speed))),
-        )
-        .child(
-            section()
-                .class("output")
-                .child(h2().child("Output"))
-                .child(floors_canvas(floors))
-                .child(row("Progress", progress_bar))
-                .child(row("Floor", move || view.get().floor())),
-        );
+    let main = html::main().child((
+        section()
+            .child(h2().child("Input"))
+            .child(input_textarea(ctx.clone(), input))
+            .child(row("Speed", speed_slider(ctx, speed))),
+        section()
+            .child(h2().child("Output"))
+            .child(floors_canvas(floors))
+            .child(row("Progress", progress_bar))
+            .child(row("Floor", move || view.get().floor())),
+    ));
 
     (h1().child("2015 Day 1"), main)
 }
