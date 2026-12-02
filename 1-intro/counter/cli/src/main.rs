@@ -30,6 +30,7 @@ fn process_line(core: &Core, line: &str) {
             '+' => dispatch(core, Event::Increment),
             '-' => dispatch(core, Event::Decrement),
             '0' => dispatch(core, Event::Reset),
+            'n' => dispatch(core, Event::Negate),
             _ => eprintln!("bad event; expected +, -, or 0"),
         }
     }

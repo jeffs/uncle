@@ -9,6 +9,7 @@ pub enum Event {
     Increment,
     Decrement,
     Reset,
+    Negate,
 }
 
 #[effect]
@@ -41,6 +42,7 @@ impl CruxApp for App {
             Event::Increment => model.count += 1,
             Event::Decrement => model.count -= 1,
             Event::Reset => model.count = 0,
+            Event::Negate => model.count *= -1,
         }
         render()
     }
@@ -89,6 +91,12 @@ mod test {
     #[test]
     fn resets_count() {
         assert_eq!(view_count([Event::Increment, Event::Reset]), "Count: 0");
+    }
+
+    #[test]
+    fn negates_count() {
+        use Event::{Increment as I, Negate as N};
+        assert_eq!(view_count([I, I, N]), "Count: -2");
     }
 
     #[test]
