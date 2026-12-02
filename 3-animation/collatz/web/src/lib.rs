@@ -3,7 +3,7 @@ mod plot;
 
 use leptos::{
     ev,
-    html::{self, canvas, h1, h2, input, section, span},
+    html::{self, canvas, h1, h2, header, input, output, section, span},
     prelude::*,
 };
 
@@ -90,8 +90,11 @@ pub fn root() -> impl IntoView {
         section()
             .child(h2().child("Output"))
             .child(path_canvas(path))
-            .child(row("Last", move || view.get().path.last().copied())),
+            .child(row(
+                "Last",
+                output().child(move || view.get().path.last().copied()),
+            )),
     ));
 
-    (h1().child("Collatz"), main)
+    (header().child(h1().child("Collatz")), main)
 }

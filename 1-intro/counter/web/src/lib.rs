@@ -2,7 +2,7 @@ mod core;
 
 use leptos::{
     ev,
-    html::{self, button, div, h1, p},
+    html::{self, button, div, h1, header, output},
     prelude::*,
 };
 
@@ -21,9 +21,9 @@ pub fn root() -> impl IntoView {
     });
 
     let main = html::main().child((
-        p().class("output").child(move || view.get().output),
+        output().child(move || view.get().output),
         div().child(buttons),
     ));
 
-    (h1().child("Example: Counter"), main)
+    (header().child(h1().child("Example: Counter")), main)
 }

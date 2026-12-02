@@ -15,6 +15,12 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+header {
+  padding: 16px 20px;
+  border-bottom: 2px solid gray;
+  background-color: light-dark(#eee, #222);
+}
+
 main {
   display: flex;
   flex-direction: column;

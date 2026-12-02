@@ -2,7 +2,7 @@ mod core;
 
 use leptos::{
     ev,
-    html::{self, h1, h2, section, span, textarea},
+    html::{self, h1, h2, header, output, section, span, textarea},
     prelude::*,
 };
 
@@ -37,8 +37,8 @@ pub fn root() -> impl IntoView {
             .child(input_textarea(ctx)),
         section()
             .child(h2().child("Output"))
-            .child(row("Floor", move || view.get().floor)),
+            .child(row("Floor", output().child(move || view.get().floor))),
     ));
 
-    (h1().child("2015 Day 1"), main)
+    (header().child(h1().child("2015 Day 1")), main)
 }

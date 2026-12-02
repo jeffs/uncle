@@ -15,6 +15,12 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+header {
+  padding: 16px 20px;
+  border-bottom: 2px solid gray;
+  background-color: light-dark(#eee, #222);
+}
+
 main {
   border: 2px solid gray;
   border-radius: 10px;
@@ -25,7 +31,7 @@ main {
   text-align: center;
 }
 
-.output {
+output {
   display: flex;
   margin-bottom: 20px;
   text-align: center;

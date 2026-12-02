@@ -3,7 +3,7 @@ mod plot;
 
 use leptos::{
     ev,
-    html::{self, canvas, h1, h2, progress, section, span, textarea},
+    html::{self, canvas, h1, h2, header, output, progress, section, span, textarea},
     prelude::*,
 };
 
@@ -86,8 +86,8 @@ pub fn root() -> impl IntoView {
             .child(h2().child("Output"))
             .child(floors_canvas(floors))
             .child(row("Progress", progress_bar))
-            .child(row("Floor", move || view.get().floor())),
+            .child(row("Floor", output().child(move || view.get().floor()))),
     ));
 
-    (h1().child("2015 Day 1"), main)
+    (header().child(h1().child("2015 Day 1")), main)
 }
