@@ -11,9 +11,6 @@ Extremely full-featured:
 - Island Architecture
 - Client side routing
 - A growing ecosystem of component libraries, etc.
-  + [thaw](https://thawui.vercel.app/components/combobox),
-    [leptodon](https://leptodon.dev/)
-  + See also [awesome-leptos](https://github.com/leptos-rs/awesome-leptos)
 
 We'll focus on a subset:
 
