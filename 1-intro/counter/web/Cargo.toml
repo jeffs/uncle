@@ -1,0 +1,17 @@
+[package]
+name = "counter-web"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Leptos-based UI"
+publish = false
+
+[dependencies]
+console_error_panic_hook = "0.1.7"
+console_log = "1.1.0"
+leptos = { version = "0.8.20", features = ["csr"] }
+log = "0.4.35"
+counter-shared = { path = "../shared" }
+
+[lints]
+workspace = true

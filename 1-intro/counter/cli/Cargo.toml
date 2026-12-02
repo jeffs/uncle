@@ -1,0 +1,13 @@
+[package]
+name = "counter-cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Command line interface"
+publish = false
+
+[dependencies]
+counter-shared = { path = "../shared" }
+
+[lints]
+workspace = true

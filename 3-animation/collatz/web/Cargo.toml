@@ -1,0 +1,18 @@
+[package]
+name = "collatz-web"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Leptos based UI"
+publish = false
+
+[dependencies]
+console_error_panic_hook.workspace = true
+console_log.workspace = true
+leptos = { version = "0.8.20", features = ["csr"] }
+log.workspace = true
+shared = { package = "collatz-shared", path = "../shared" }
+web-sys = { workspace = true, features = ["CanvasRenderingContext2d", "HtmlCanvasElement", "Location", "UrlSearchParams", "Window"] }
+
+[lints]
+workspace = true

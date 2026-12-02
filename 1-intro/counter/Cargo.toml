@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["cli","shared", "web"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.dependencies]
+# Crux v0.21 includes significant improvements, but has no official release yet.
+crux_core = { git = "https://github.com/redbadger/crux", rev = "16b9177756b0e54ae4b3fbd90705b8ec9b5fb063" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# https://rust-lang.github.io/rust-clippy/master/
+[workspace.lints.clippy]
+cargo = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# Most `allow` should be `expect`.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# Not actionable. Run `cargo tree --duplicates` to detect duplicates.
+multiple_crate_versions = "allow"
+
+fn_params_excessive_bools = "warn"
+indexing_slicing = "warn"
+let_underscore_must_use = "warn"
+let_underscore_untyped = "warn"
+redundant_clone = "warn"
+unneeded_field_pattern = "warn"
+wildcard_enum_match_arm = "warn"

@@ -1,0 +1,17 @@
+[package]
+name = "day1-animation-skeleton-shared"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Portable application logic"
+publish = false
+
+[dependencies]
+crux_core.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+crux_core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
