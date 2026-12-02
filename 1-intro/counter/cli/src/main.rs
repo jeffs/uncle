@@ -25,6 +25,10 @@ fn prompt() {
 }
 
 fn process_line(core: &Core, line: &str) {
+    if let Ok(value) = line.parse() {
+        dispatch(core, Event::Set(value));
+        return;
+    }
     for c in line.chars() {
         match c {
             '+' => dispatch(core, Event::Increment),

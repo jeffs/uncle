@@ -54,3 +54,21 @@ button:last-child {
   background-color: darkgreen;
   border-radius: 0px 8px 8px 0px;
 }
+
+input:first-child {
+  border-radius: 8px 0px 0px 8px;
+}
+
+input:last-child {
+  border-radius: 0px 8px 8px 0px;
+}
+
+form {
+  border: 2px solid gray;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
