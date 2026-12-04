@@ -41,19 +41,34 @@ button {
   color: white;
   padding: 8px 16px;
   width: 8em;
-}
-
-button:nth-child(1) {
-  background-color: darkred;
-  border-radius: 8px 0px 0px 8px;
-}
-
-button:nth-child(2) {
   background-color: black;
   border-radius: 0px;
 }
 
-button:nth-child(3) {
+button:first-child {
+  background-color: darkred;
+  border-radius: 8px 0px 0px 8px;
+}
+
+button:last-child {
   background-color: darkgreen;
   border-radius: 0px 8px 8px 0px;
+}
+
+input:first-child {
+  border-radius: 8px 0px 0px 8px;
+}
+
+input:last-child {
+  border-radius: 0px 8px 8px 0px;
+}
+
+form {
+  border: 2px solid gray;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
 }
